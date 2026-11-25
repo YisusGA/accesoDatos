@@ -1,6 +1,5 @@
 package es.dam2.app;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Path;
@@ -31,20 +30,20 @@ public class MainConciertos {
 			// Esto de debajo es la forma adecuada de hacerlo, ES PORTABLE 
 			InputStream is = MainConciertos.class.getClassLoader().getResourceAsStream("fichero.properties");
 			properties.load(is);
+			
+			FestivalService festServ = new FestivalService(
+					new FestivalDAOImpl(Path.of(properties.getProperty("nombre"))));
+			festServ.crearFestivalSinConciertos();
+			System.out.println("Conciertos recuperados antes de añadir conciertos:");
+			System.out.println(festServ.recuperaConciertosFestival("Mad Cool"));
+			festServ.addConcierto(new Concierto(5, "Rammstein", 120, 35.6), "Mad Cool");
+			System.out.println("Conciertos recuperados después de añadir conciertos:");
+			System.out.println(festServ.recuperaConciertosFestival("Mad Cool"));
 		} catch (NullPointerException e) {
 			logger.error("No se encontró el fichero", e.getMessage(), e);
 		} catch (IOException e) {
 			logger.error("Error de lectura o escritura en el fichero", e.getMessage(), e);
 		}
-
-		FestivalService festServ = new FestivalService(
-				new FestivalDAOImpl(Path.of(properties.getProperty("nombre"))));
-		festServ.crearFestivalSinConciertos();
-		System.out.println("Conciertos recuperados antes de añadir conciertos:");
-		System.out.println(festServ.recuperaConciertosFestival("Mad Cool"));
-		festServ.addConcierto(new Concierto(5, "My Chemical Romance", 120, 35.6), "Mad Cool");
-		System.out.println("Conciertos recuperados desoués de añadir conciertos:");
-		System.out.println(festServ.recuperaConciertosFestival("Mad Cool"));
 	}
 
 }
