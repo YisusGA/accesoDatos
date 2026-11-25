@@ -6,6 +6,7 @@ import javax.xml.transform.stream.StreamSource;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Implementación recibida de un proveedor externo. Auditar su comportamiento.
@@ -77,13 +78,15 @@ public class ExpedienteDAOXml implements ExpedienteDAO {
 				}
 			}
 		}
-		// Me queda completar esta cadena de streams para poder sacar el Expediente al
-		// que pertenecen las evidencias filtradas
-//		archivo.getExpediente().stream().filter(x -> x != null).filter(x -> x.getInvestigaciones() != null)
-//				.filter(x -> x.getInvestigaciones().getInvestigacion().size() > 0)
-//				.flatMap(x -> x.getInvestigaciones().getInvestigacion().stream()).filter(x -> x.getEvidencias() != null)
-//				.filter(x -> x.getEvidencias().getEvidencia().size() > 0)
-//				.flatMap(x -> x.getEvidencias().getEvidencia().stream()).filter(x -> x.getTipo().value().equals(tipo));
+		// Esta sería la forma de hacerlo en modo lazy, pero es un jaleo que no merece la pena
+//		resultado = archivo.getExpediente() == null ? List.of()
+//				: archivo.getExpediente().stream().filter(Objects::nonNull).filter(
+//						e -> e.getInvestigaciones() != null && e.getInvestigaciones().getInvestigacion().size() > 0)
+//						.filter(e -> e.getInvestigaciones().getInvestigacion().stream().filter(Objects::nonNull)
+//								.filter(i -> i.getEvidencias() != null && i.getEvidencias().getEvidencia().size() > 0)
+//								.flatMap(i -> i.getEvidencias().getEvidencia().stream()).filter(Objects::nonNull)
+//								.anyMatch(ev -> ev.getTipo() != null && ev.getTipo().value().equals(tipo)))
+//						.toList();
 		return resultado;
 	}
 
@@ -140,6 +143,7 @@ public class ExpedienteDAOXml implements ExpedienteDAO {
 		ExpedienteType e = buscarPorCodigo(codigo);
 		if (e != null) {
 			cerrado = true;
+			e.setEstado(null);
 			e.setEstado(EstadoType.CERRADO);
 		}
 		if (cerrado) {

@@ -37,11 +37,11 @@ public class Gestion {
 		InputStream is = Gestion.class.getClassLoader().getResourceAsStream("app.properties");
 		try {
 			properties.load(is);
+			file = new File(properties.getProperty("ficheroXML"));
+			doc = getDocument(file);
 		} catch (IOException e) {
 			logger.error("No se pudo cargar el fichero de propiedades de la aplicación", e.getMessage(), e);
 		}
-		file = new File(properties.getProperty("ficheroXML"));
-		doc = getDocument(file);
 	}
 
 	private Document getDocument(File file) {

@@ -1,6 +1,7 @@
 package es.dam2.logica;
 
 import java.io.File;
+import java.nio.file.Path;
 
 import es.dam2.Archivo;
 import jakarta.xml.bind.JAXBContext;
@@ -9,9 +10,14 @@ import jakarta.xml.bind.Marshaller;
 import jakarta.xml.bind.Unmarshaller;
 
 public class GestionArchivo {
+	private Path path;
+
+	public GestionArchivo(Path path) {
+		this.path = path;
+	}
 
 	private Archivo getArchivo() {
-		Archivo biblioteca = null;
+		Archivo archivo = null;
 
 		JAXBContext contexto;
 		try {
@@ -24,13 +30,13 @@ public class GestionArchivo {
 			// método Object.getClass()
 			contexto = JAXBContext.newInstance(Archivo.class);
 			Unmarshaller unmarshaller = contexto.createUnmarshaller();
-			biblioteca = (Archivo) unmarshaller.unmarshal(new File("datos\\fenomenos.xml"));
+			archivo = (Archivo) unmarshaller.unmarshal(path.toFile());
 		} catch (JAXBException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 
-		return biblioteca;
+		return archivo;
 	}
 
 	private void escribirXML(Archivo archivo) {
@@ -39,7 +45,7 @@ public class GestionArchivo {
 			contexto = JAXBContext.newInstance(Archivo.class);
 			Marshaller marshaller = contexto.createMarshaller();
 			marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, true);
-			marshaller.marshal(archivo, new File("datos\\fenomenos.xml"));
+			marshaller.marshal(archivo, path.toFile());
 		} catch (JAXBException e) {
 			e.printStackTrace();
 		}
