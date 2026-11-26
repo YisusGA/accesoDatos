@@ -6,7 +6,7 @@
 </head>
 <body>
 
-	<h2>Sube aquí tu archivo:</h2>
+	<h2>Sube aquí tu archivo con el alumno a insertar:</h2>
 
 	<!-- 
 	action es la acción que se desencadena. Que en nuestro caso, será un servlet. 
@@ -19,8 +19,9 @@
 	
 	El enctype este hay que ponerlo para avisar de que no mandamos texto normal, sino un fichero.
 	SI no tuviéramos el input de file, no haría falta.
-	 
 	 -->
+
+
 	<form action="upload" method="post" enctype="multipart/form-data">
 		<label for="file">Seleccione un archivo:</label> <br> <input
 			type="file" name="file" id="file"> <br> <br> <input

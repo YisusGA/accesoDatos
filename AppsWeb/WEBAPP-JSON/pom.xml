@@ -2,17 +2,19 @@
 	xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
-	<groupId>WEBAPP-JSON</groupId>
-	<artifactId>WEBAPP-JSON</artifactId>
+	<groupId>UD1-WEBAPP-JSON</groupId>
+	<artifactId>UD1-WEBAPP-JSON</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>war</packaging>
+	<name>UD1-WEBAPP-JSON</name>
+	<description>UD1-WEBAPP-JSON</description>
 	<build>
 		<plugins>
 			<plugin>
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>3.13.0</version>
 				<configuration>
-					<release>25</release>
+					<release>21</release>
 				</configuration>
 			</plugin>
 			<plugin>
@@ -21,14 +23,14 @@
 			</plugin>
 		</plugins>
 	</build>
-	
+
 	<dependencies>
-		<!-- Dependencia para trabajar con JSON-->
+
 		<dependency>
 			<groupId>tools.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
 			<version>3.0.1</version>
 		</dependency>
-	</dependencies>
 
+	</dependencies>
 </project>
