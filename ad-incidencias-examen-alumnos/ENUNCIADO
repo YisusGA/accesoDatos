@@ -1,0 +1,10 @@
+Se pide:
+-	Punto 1: donde se indica en Main, mostrar todas las incidencias pendientes del equipo EQ01
+-	Punto 2: en IncidenciasService, implementar el método seleccionarPrioritarias
+-	Punto 3.1 y 3.2: en IncidenciasService, completar el método asignar donde se indica
+
+CALIFICACIÓN:
+ P1: 2,5 pt
+ P2: 2,5 pt
+ P3.1: 2,5 pt
+ P3.2: 2,5 pt
