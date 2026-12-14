@@ -1,34 +1,52 @@
 package es.dam2.service;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.List;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import es.dam2.connection.ConnectionFactory;
 import es.dam2.dao.ProductoDao;
+import es.dam2.daoImplJDBC.ProductoDaoJdbc;
+import es.dam2.exception.InsertException;
 import es.dam2.model.Producto;
 
 public class ProductoService {
-	private ProductoDao productoDao;
+	private ProductoDao productoDao = new ProductoDaoJdbc();
 	private static final Logger logger = LogManager.getLogger(ProductoService.class);
 
-	public ProductoService(ProductoDao productoDao) {
-		this.productoDao = productoDao;
+	public ProductoService() {
+
 	}
 
-	public void insertProductos(List<Producto> productos) {
-		try (Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/curso2627_tienda_jdbc", "root",
-				"1234")) {
+	// La Connection a la base de datos se tiene que llamar desde cada método de servicio, pues es el Service el que decide cuándo se ha completado una
+	// transacción. El DAO realiza operaciones atómicas sobre la DB (como insertar 1 pedido), y no tendría sentido que para cada operación atómica se use
+	// una conexión. Pero sí que tiene sentido que para un conjunto de operaciones que deben ejecutarse en bloque (una transacción) se abra una conexión y
+	// que todas ellas se lleven a cabo bajo esa conexión, cerrándose la conexión (o devolviéndola al pool) una vez se haya completado la transacción (o
+	// que haya fallado en algún punto y no se haga commit de los cambios a la DB)
+
+	// Lo suyo es que las excepciones que se generen, se propaguen a las capas superiores. Por eso, desde el DAO propagamos las SQLException hasta el
+	// Service, y en el Service también se podrán generar sus propias Exception (SQLException o las que sean). Pero lo que no tiene sentido es que el
+	// Service, que es la capa que hay justo debajo de la capa de aplicación (la parte visual para el usuario) propague SQLExceptions hacia la capa de
+	// aplicación. Pues hacer esto supone acoplar capas y mezclar responsabilidades. La capa de aplicación no trabaja con DB y no debería conocer las
+	// SQLException. Por lo tanto, es responsabilidad del Service capturar estas excepciones relacionadas con la DB (como las SQLException), y lanzar a
+	// partir de ellas excepciones personalizadas nuestras, como la InsertException de aquí debajo. Pues van a ser excepciones más sencillas, visuales e
+	// informativas, que es lo que necesita la capa de aplicación, para mostrar mensajes más relevantes y con un nivel de asbtracción mayor
+	public void insertProductos(List<Producto> productos) throws InsertException {
+		// Como ya vimos, al trabajar con el patrón try-with-resources, se cierra el recurso automáticamente al terminar. Al estar trabajando con un pool de
+		// conexiones, la conexión no se cerrará, sino que se devolverá al pool. Esto lo hace automáticamente la clase Hikari que implementa el pool de
+		// conexiones
+		try (Connection con = ConnectionFactory.getConnection()) {
 			for (Producto p : productos) {
 				if (productoDao.getById(con, p.getId()) == null) {
 					productoDao.insertProducto(con, p);
 				}
 			}
 		} catch (SQLException e) {
-			logger.error("Error al insertar uno o más productos", e.getMessage(), e);
+			logger.error("Error de inserción de productos en el ProductoService");
+			throw new InsertException();
 		}
 	}
 
