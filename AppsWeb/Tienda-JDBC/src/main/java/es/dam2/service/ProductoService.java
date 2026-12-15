@@ -10,7 +10,7 @@ import org.apache.logging.log4j.Logger;
 import es.dam2.connection.ConnectionFactory;
 import es.dam2.dao.ProductoDao;
 import es.dam2.daoImplJDBC.ProductoDaoJdbc;
-import es.dam2.exception.InsertException;
+import es.dam2.exception.ServiceException;
 import es.dam2.model.Producto;
 
 public class ProductoService {
@@ -34,7 +34,7 @@ public class ProductoService {
 	// SQLException. Por lo tanto, es responsabilidad del Service capturar estas excepciones relacionadas con la DB (como las SQLException), y lanzar a
 	// partir de ellas excepciones personalizadas nuestras, como la InsertException de aquí debajo. Pues van a ser excepciones más sencillas, visuales e
 	// informativas, que es lo que necesita la capa de aplicación, para mostrar mensajes más relevantes y con un nivel de asbtracción mayor
-	public void insertProductos(List<Producto> productos) throws InsertException {
+	public void insertProductos(List<Producto> productos) throws ServiceException {
 		// Como ya vimos, al trabajar con el patrón try-with-resources, se cierra el recurso automáticamente al terminar. Al estar trabajando con un pool de
 		// conexiones, la conexión no se cerrará, sino que se devolverá al pool. Esto lo hace automáticamente la clase Hikari que implementa el pool de
 		// conexiones
@@ -46,7 +46,7 @@ public class ProductoService {
 			}
 		} catch (SQLException e) {
 			logger.error("Error de inserción de productos en el ProductoService");
-			throw new InsertException();
+			throw new ServiceException("Error al insertar productos en la DB desde el Service");
 		}
 	}
 

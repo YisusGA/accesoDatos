@@ -2,7 +2,7 @@ package es.dam2.servlet;
 
 import java.io.IOException;
 import java.util.List;
-import es.dam2.exception.InsertException;
+import es.dam2.exception.ServiceException;
 import es.dam2.model.Producto;
 import es.dam2.service.ProductoService;
 import jakarta.servlet.ServletException;
@@ -43,7 +43,7 @@ public class ProductoServlet extends HttpServlet {
 
 			response.setStatus(HttpServletResponse.SC_OK);
 
-		} catch (InsertException e) {
+		} catch (ServiceException e) {
 			response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error al insertar los productos");
 		}
 	}
