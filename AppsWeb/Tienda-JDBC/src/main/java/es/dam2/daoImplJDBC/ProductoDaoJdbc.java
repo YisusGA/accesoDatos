@@ -71,7 +71,6 @@ public class ProductoDaoJdbc implements ProductoDao {
 		ps.setInt(1, id);
 		// Esto devuelve el número de filas que se han modificado (borrado en este caso) o 0 si no se ha modificado ninguna
 		return ps.executeUpdate();
-
 	}
 
 	@Override

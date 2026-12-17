@@ -40,6 +40,8 @@ public class ProductoService {
 		// conexiones
 		try (Connection con = ConnectionFactory.getConnection()) {
 			for (Producto p : productos) {
+				// Aquí se hacen 2 accesos a la DB para cada Producto a insertar, para getById y para insertProduct. Esto es poco eficiente, y lo ideal sería que en
+				// el propio acceso para insertar considerara si ya existe ese id. Pero por ahora lo vamos a dejar así
 				if (productoDao.getById(con, p.getId()) == null) {
 					productoDao.insertProducto(con, p);
 				}
@@ -47,6 +49,42 @@ public class ProductoService {
 		} catch (SQLException e) {
 			logger.error("Error de inserción de productos en el ProductoService");
 			throw new ServiceException("Error al insertar productos en la DB desde el Service");
+		}
+	}
+	
+	public Producto getById(int id) throws ServiceException {
+		try (Connection con = ConnectionFactory.getConnection()) {
+			return productoDao.getById(con, id);
+		} catch (SQLException e) {
+			logger.error("Error de inserción de productos en el ProductoService");
+			throw new ServiceException("Error al insertar productos en la DB desde el Service");
+		}
+	}
+	
+	public List<Producto> getAll() throws ServiceException {
+		try (Connection con = ConnectionFactory.getConnection()) {
+			return productoDao.getAll(con);
+		} catch (SQLException e) {
+			logger.error("Error al recuperar los productos desde el ProductoService");
+			throw new ServiceException("Error al recuperar los productos desde el ProductoService");
+		}
+	}
+	
+	public int update(Producto producto) throws ServiceException {
+		try (Connection con = ConnectionFactory.getConnection()) {
+			return productoDao.update(con, producto);
+		} catch (SQLException e) {
+			logger.error("Error al actualizar el producto desde el ProductoService");
+			throw new ServiceException("Error al actualizar el producto desde el ProductoService");
+		}
+	}
+	
+	public int deleteProducto(int id) throws ServiceException {
+		try (Connection con = ConnectionFactory.getConnection()) {
+			return productoDao.deleteProducto(con, id);
+		} catch (SQLException e) {
+			logger.error("Error al eliminar el producto desde el ProductoService");
+			throw new ServiceException("Error al eliminar el producto desde el ProductoService");
 		}
 	}
 
