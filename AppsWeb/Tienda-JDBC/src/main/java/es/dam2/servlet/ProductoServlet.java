@@ -33,6 +33,7 @@ import tools.jackson.databind.ObjectMapper;
  * mapearlo con @WebServlet("/productos/*"), que admite cualquier patrón en el lugar del *. En función de lo que pongamos, llamamos 
  * a diferentes métodos, y usamos los parámetros que pasemos en la query de la request (los parámetros que van tras la "?", como "?id=10") 
  * para realizar esas consultas. Esto está explicado y se ve en funcionamiento más abajo, en los métodos doGet y doPost del servlet
+ * Ver info más detallada en https://1drv.ms/w/c/708be07e6df2c1d8/IQDPu6MXzw7aQr6_8sl3r1_fAavsAvnN73Et4_QFn0A_6m4?e=B53D15
  */
 
 @WebServlet("/productos/*")
